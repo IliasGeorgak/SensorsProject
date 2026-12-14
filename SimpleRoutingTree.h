@@ -39,7 +39,7 @@ typedef nx_struct RoutingMsg
 {
 	nx_uint8_t depth;
 	nx_uint8_t func; //H ekastote entolh. Panta ena byte ara den lamvanw ypopsin metablhto mhkos payload.
-	nx_uint64_t deadline; //Multiply by 10000(ms) to get interval  
+	nx_uint8_t deadline; //Multiply by 10000(ms) to get interval  
 } RoutingMsg;
 
 //Notify parent with variance results

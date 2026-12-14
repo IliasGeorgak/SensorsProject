@@ -445,9 +445,12 @@ implementation
 
 	event void Boot.booted()
 	{
+		sim_time_t delay = sim_time() % 1024;
 		/////// arxikopoiisi radio kai serial
 		call RadioControl.start();
-		call SeedInit.init(SEED+TOS_NODE_ID);
+		
+		dbg("Boot", "random seed = %d\n", delay);
+		call SeedInit.init(delay);
 		setRoutingSendBusy(FALSE);
 		setNotifySendBusy(FALSE);
 #ifdef SERIAL_EN
@@ -813,7 +816,7 @@ implementation
 		atomic{
 		mrpkt->depth = curdepth;
 		mrpkt->func = curfunc; //PACKET CREATION
-		mrpkt->deadline = deadline;
+		mrpkt->deadline = deadline / TIMER_MULTIPLIER;
 		}
 		dbg("SRTreeC" , "Sending RoutingMsg... \n");
 
@@ -1043,7 +1046,7 @@ task void sendNotifyTask()
 					parentID= senderID;
 					curdepth= mpkt->depth + 1;
 					curfunc= mpkt->func;
-					deadline= mpkt->deadline;
+					deadline= (mpkt->deadline) * TIMER_MULTIPLIER;
 					printf("NodeID= %d routed with: curdepth= %d , parentID= %d, deadline= %d \n", TOS_NODE_ID ,curdepth , parentID, deadline);
 				}
 #ifdef PRINTFDBG_MODE
